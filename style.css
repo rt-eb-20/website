@@ -247,10 +247,16 @@ hr {
 }
 
 /* Home hero: portrait beside intro on wide screens */
-.hero { display: flex; flex-wrap: wrap-reverse; align-items: flex-start; gap: 1.6rem 2rem; }
+.hero { display: flex; flex-wrap: wrap-reverse; align-items: center; gap: 1.6rem 2rem; margin-bottom: 2.2rem; }
+.hero .lede { margin-bottom: 0; }
 .hero .hero-text { flex: 1 1 300px; min-width: 260px; }
 .hero .portrait-figure { flex: 0 0 auto; margin: 0; }
 .hero .portrait { width: 190px; height: 190px; }
+
+/* About: portrait beside the opening paragraphs */
+.intro { display: flow-root; margin-top: 1.4rem; }
+.intro .portrait-figure { float: right; margin: 0.35rem 0 1rem 2rem; }
+.intro .portrait { width: 200px; height: 200px; }
 
 /* ---------- Callout ---------- */
 .callout {
@@ -359,6 +365,8 @@ hr {
   .site-nav { margin-top: 0.2rem; }
   .site-nav a { margin-left: 0; margin-right: 1.1rem; display: inline-block; }
   h1 { font-size: 1.8rem; }
+  .intro .portrait-figure { float: none; margin: 0 0 1.4rem; }
+  .intro .portrait { width: 160px; height: 160px; }
   /* Narrow screens: text flows around a small thumbnail instead of a column */
   .card-link { display: flow-root; }
   .card-link .thumb { float: right; width: 72px; margin: 0.2rem 0 0.6rem 0.9rem; }
