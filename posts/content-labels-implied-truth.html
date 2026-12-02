@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>When warning labels make fake news more believable — René Theuerkauf</title>
+  <meta name="description" content="Labels for false and AI-generated content depend on imperfect detection. Why that can backfire (the implied truth effect), what 17 real platform labels have in common, and the experiment we propose.">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://theuerkauf.me/posts/content-labels-implied-truth.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="René Theuerkauf">
+  <meta property="og:locale" content="en">
+  <meta property="og:title" content="When warning labels make fake news more believable">
+  <meta property="og:description" content="Labels for false and AI-generated content depend on imperfect detection. Why that can backfire, what 17 real platform labels have in common, and the experiment we propose.">
+  <meta property="og:url" content="https://theuerkauf.me/posts/content-labels-implied-truth.html">
+  <meta property="og:image" content="https://theuerkauf.me/p/web26/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:image:alt" content="Poster: Towards Designing Content Labels under Detection Uncertainty">
+  <meta name="author" content="René Theuerkauf">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#6a4e2b">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "When warning labels make fake news more believable",
+    "description": "Labels for false and AI-generated content depend on imperfect detection. Why that can backfire (the implied truth effect), what 17 real platform labels have in common, and the experiment we propose.",
+    "image": "https://theuerkauf.me/p/web26/og.jpg",
+    "author": { "@type": "Person", "name": "René Theuerkauf", "url": "https://theuerkauf.me/" },
+    "publisher": { "@type": "Person", "name": "René Theuerkauf" },
+    "url": "https://theuerkauf.me/posts/content-labels-implied-truth.html",
+    "mainEntityOfPage": "https://theuerkauf.me/posts/content-labels-implied-truth.html",
+    "datePublished": "2026-12-02",
+    "keywords": "content labeling, misinformation, AI-generated content, implied truth effect, EU AI Act"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://theuerkauf.me/" },
+      { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://theuerkauf.me/blog.html" },
+      { "@type": "ListItem", "position": 3, "name": "When warning labels make fake news more believable", "item": "https://theuerkauf.me/posts/content-labels-implied-truth.html" }
+    ]
+  }
+  </script>
+  <script src="/analytics.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <p class="site-title"><a href="../index.html">René Theuerkauf<span class="role">Data Scientist · Researcher</span></a></p>
+      <nav class="site-nav">
+        <a href="../index.html">Home</a>
+        <a href="../about.html">About</a>
+        <a href="../research.html">Research</a>
+        <a href="../teaching.html">Teaching</a>
+        <a href="../services.html">Services</a>
+        <a href="../blog.html" class="active">Blog</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <p class="muted"><a href="../blog.html">← Blog</a></p>
+      <h1>When warning labels make fake news more believable</h1>
+      <p class="lede">Platforms label false and AI-generated content, but they can only label what their detectors catch. Everything else stays unlabeled, and may look checked.</p>
+      <p class="muted" style="font-family:var(--font-sans);font-size:0.85rem;">By René Theuerkauf · <time datetime="2026-12-02">2 December 2026</time></p>
+
+      <p>
+        Platforms have two main ways to deal with fake and AI-generated content:
+        remove it or label it. Labeling looks like the safer choice. A wrongly
+        labeled post stays visible and can be corrected; a wrongly deleted one
+        cannot. Regulation follows the same logic. Article 50 of the EU AI Act,
+        applicable since August 2026, requires disclosure of certain AI-generated
+        or manipulated content.
+      </p>
+      <p>
+        But every label depends on detection, and detection is unreliable. That
+        has consequences that are easy to overlook.
+      </p>
+
+      <h2>The problem: what a missing label says</h2>
+      <p>
+        If a detector misses a fake, the fake stays unlabeled. When users see
+        warnings on some posts, they may conclude that the rest has been checked.
+        Pennycook and colleagues showed this in 2020: warnings on some false
+        headlines <em>raised</em> the perceived accuracy of the false headlines
+        without warnings. This is the <strong>implied truth effect</strong>.
+        Selective labeling can lend credibility to exactly the misinformation it
+        misses.
+      </p>
+      <p>
+        The opposite error matters too. When a detector flags legitimate content,
+        the warning taints true news.
+      </p>
+
+      <h2>What we don't know yet</h2>
+      <p>
+        Research disagrees on a basic question: do users read what a label says,
+        or do they treat any label as a generic "be careful" signal? Some studies
+        find that an "AI-generated" label works quite differently from a "False"
+        label. Others find no difference between label types. If labels are only
+        caution cues, regulators just need to require <em>a</em> label. If users
+        read them, the wording becomes a central design decision.
+      </p>
+      <p>
+        A second gap concerns certainty. Detectors produce probabilities, yet
+        labels almost always state a categorical verdict. Nobody has tested
+        whether a hedged label ("Likely false") changes how much people believe
+        labeled <em>and</em> unlabeled content.
+      </p>
+
+      <h2>What real labels look like</h2>
+      <p>
+        To see which design choices platforms actually make, I built a
+        preliminary taxonomy of user-facing content labels with six dimensions:
+        what the label claims (truth, origin, verification, context), who it names
+        as the source, how certain it sounds, how much it gets in the way of
+        viewing and sharing, and how much it explains.
+      </p>
+      <p>
+        I applied it to 17 real labels from social networks, messaging channels,
+        news and search services, and e-commerce and review sites, from 2020 to
+        2026. The most striking result: <strong>none of them states its verdict as
+        a probability</strong> where users first see it. Every label with a
+        verdict sounds certain, even though the detection behind it is not.
+      </p>
+
+      <h2>The experiment we propose</h2>
+      <p>
+        We plan a preregistered experiment in which participants browse a
+        simulated news feed. It crosses two design choices:
+      </p>
+      <ul>
+        <li><strong>What the label claims:</strong> truth ("False information")
+        or origin ("AI-generated").</li>
+        <li><strong>How certain it sounds:</strong> a categorical verdict or a
+        hedged one ("Likely false", "Likely AI-generated").</li>
+      </ul>
+      <p>
+        In the feed, truth and origin vary independently, so an AI-generated post
+        is not automatically a false one. After the labeled part, participants
+        rate unlabeled posts. This shows both how labels affect the content they
+        sit on and what users infer about everything without a label.
+      </p>
+
+      <h2>Why it matters</h2>
+      <p>
+        The EU AI Act requires provenance disclosure but says nothing about how
+        certain it should sound. If hedged labels reduce the false sense of
+        security around unlabeled content, platforms could meet their transparency
+        duties without making missed fakes look checked. If they don't, that is
+        just as useful to know before the design becomes standard practice.
+      </p>
+
+      <div class="callout">
+        <p>Based on: Theuerkauf, R. (forthcoming). <em>Towards Designing Content
+        Labels under Detection Uncertainty: A Taxonomy and Experimental Research
+        Agenda.</em> Research-in-progress paper, Twenty-fifth Workshop on
+        e-Business (WeB 2026), Lisbon.
+        <a href="../p/web26/">Poster and paper</a>.</p>
+      </div>
+
+      <p class="muted">
+        This is work in progress, and feedback shapes the experiment. Is a hedged
+        label better as words ("likely") or as a number ("80%")?
+        <a href="mailto:info@theuerkauf.me?subject=Content%20labels">Tell me what you think</a>.
+      </p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      © <span id="year">2026</span> René Theuerkauf ·
+      <a href="../contact.html">Contact</a> ·
+      <a href="https://orcid.org/0000-0003-4208-4874" rel="me noopener" target="_blank">ORCID</a> ·
+      <a href="https://scholar.google.com/citations?user=UA4HU9OIRiUC&amp;hl=de" target="_blank" rel="noopener">Scholar</a> ·
+      <a href="../impressum.html">Legal notice</a> ·
+      <a href="../datenschutz.html">Privacy</a>
+    </div>
+  </footer>
+
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>

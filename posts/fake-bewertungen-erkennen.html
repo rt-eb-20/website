@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fake-Bewertungen automatisch erkennen: 4 Befunde für die Praxis — René Theuerkauf</title>
+  <meta name="description" content="Wie man gefälschte Online-Bewertungen mit Machine Learning erkennt: Was vier begutachtete Studien zu Hardware, Datenbasis, Spezialisierung und KI-generierten Fake Reviews zeigen — verständlich zusammengefasst.">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://theuerkauf.me/posts/fake-bewertungen-erkennen.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="René Theuerkauf">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="Fake-Bewertungen automatisch erkennen: 4 Befunde für die Praxis">
+  <meta property="og:description" content="Wie man gefälschte Online-Bewertungen mit Machine Learning erkennt: Was vier begutachtete Studien zu Hardware, Datenbasis, Spezialisierung und KI-generierten Fake Reviews zeigen.">
+  <meta property="og:url" content="https://theuerkauf.me/posts/fake-bewertungen-erkennen.html">
+  <meta property="og:image" content="https://theuerkauf.me/images/rene-portrait.jpg">
+  <meta name="twitter:card" content="summary">
+  <meta property="og:image:alt" content="Portrait of René Theuerkauf">
+  <meta property="og:image:width" content="600">
+  <meta property="og:image:height" content="600">
+  <meta name="twitter:image:alt" content="Portrait of René Theuerkauf">
+  <meta name="author" content="René Theuerkauf">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#6a4e2b">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "inLanguage": "de",
+    "headline": "Fake-Bewertungen automatisch erkennen: 4 Befunde für die Praxis",
+    "description": "Wie man gefälschte Online-Bewertungen mit Machine Learning erkennt: Was vier begutachtete Studien zu Hardware, Datenbasis, Spezialisierung und KI-generierten Fake Reviews zeigen.",
+    "image": "https://theuerkauf.me/images/rene-portrait.jpg",
+    "author": { "@type": "Person", "name": "René Theuerkauf", "url": "https://theuerkauf.me/" },
+    "publisher": { "@type": "Person", "name": "René Theuerkauf" },
+    "url": "https://theuerkauf.me/posts/fake-bewertungen-erkennen.html",
+    "mainEntityOfPage": "https://theuerkauf.me/posts/fake-bewertungen-erkennen.html",
+    "datePublished": "2026-12-02",
+    "keywords": "Fake Reviews, gefälschte Bewertungen erkennen, Machine Learning, KI-generierte Bewertungen, E-Commerce"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://theuerkauf.me/" },
+      { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://theuerkauf.me/blog.html" },
+      { "@type": "ListItem", "position": 3, "name": "Fake-Bewertungen automatisch erkennen", "item": "https://theuerkauf.me/posts/fake-bewertungen-erkennen.html" }
+    ]
+  }
+  </script>
+  <script src="/analytics.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <p class="site-title"><a href="../index.html">René Theuerkauf<span class="role">Data Scientist · Researcher</span></a></p>
+      <nav class="site-nav">
+        <a href="../index.html">Home</a>
+        <a href="../about.html">About</a>
+        <a href="../research.html">Research</a>
+        <a href="../teaching.html">Teaching</a>
+        <a href="../services.html">Services</a>
+        <a href="../blog.html" class="active">Blog</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <p class="muted"><a href="../blog.html">← Blog</a></p>
+      <h1>Fake-Bewertungen automatisch erkennen: 4 Befunde für die Praxis</h1>
+      <p class="lede">Wer gefälschte Bewertungen erkennen will, braucht keinen Rechenzentrums-Etat. Entscheidend sind die richtigen Daten, ein passend zugeschnittenes Modell und die Bereitschaft, nachzujustieren.</p>
+      <p class="muted" style="font-family:var(--font-sans);font-size:0.85rem;">Von René Theuerkauf · <time datetime="2026-12-02">2. Dezember 2026</time></p>
+
+      <p>
+        Online-Bewertungen beeinflussen Kaufentscheidungen. Genau deshalb werden
+        sie gefälscht: um die eigenen Produkte aufzuwerten oder die der Konkurrenz
+        schlechtzumachen. Gleichzeitig steigt der Druck von außen. Der Digital
+        Services Act verpflichtet Plattformen in der EU seit Februar 2024, gekaufte
+        Bewertungen zu kennzeichnen und bei Verstößen zu entfernen, und in den USA
+        verbietet eine FTC-Regel seit Oktober 2024 ausdrücklich gefälschte
+        Bewertungen. Wer Bewertungen anzeigt, muss also wissen, welche davon echt
+        sind.
+      </p>
+      <p>
+        In meiner Dissertation an der Martin-Luther-Universität Halle-Wittenberg
+        habe ich mit Prof. Ralf Peters in vier begutachteten Studien untersucht,
+        wie sich Fake Reviews mit Machine Learning automatisch erkennen lassen.
+        Grundlage waren reale Datensätze aus dem Apple App Store und von Amazon.
+        Hier sind die vier wichtigsten Befunde, ohne Fachjargon.
+      </p>
+
+      <h2>1. Teure Hardware bringt keine bessere Erkennung</h2>
+      <p>
+        Wir haben acht gängige Klassifikationsverfahren auf 16.000 App-Bewertungen
+        trainiert, jeweils auf einer kleinen und einer großen Cloud-Konfiguration,
+        mit je 100 Durchläufen. Das Ergebnis ist eindeutig: Die
+        Erkennungsgenauigkeit hängt nicht von der Hardware ab. Mehr Rechenleistung
+        macht Training und Vorhersage schneller, aber nicht treffsicherer. Das
+        beste Verfahren (Random Forest) erkannte 97,6&nbsp;% der Fälle korrekt.
+      </p>
+      <p>
+        Über alle Kriterien hinweg (Genauigkeit, Laufzeit, Speicherbedarf und
+        Nachvollziehbarkeit) schnitten einfache, gut erklärbare Modelle wie
+        Entscheidungsbäume oder logistische Regression am ausgewogensten ab. Für
+        einen ersten Einsatz sind sie die bessere Wahl: Sie laufen auf günstiger
+        Infrastruktur, und man kann nachvollziehen, <em>warum</em> eine Bewertung
+        als verdächtig gilt. Das ist auch mit Blick auf die Transparenzanforderungen
+        des EU AI Act ein Vorteil.
+      </p>
+
+      <h2>2. Nicht nur den Text lesen</h2>
+      <p>
+        Viele Ansätze analysieren ausschließlich den Bewertungstext. Wir haben
+        Schritt für Schritt weitere Informationen hinzugenommen: Textmerkmale wie
+        Wort- und Satzlänge, den Kontext des Produkts und das Verhalten der
+        Verfasser. Mit allen drei Informationsquellen stieg der F1-Score, ein
+        übliches Gütemaß, um 20,9&nbsp;% gegenüber der reinen Textanalyse. Den
+        größten einzelnen Sprung brachte der Produktkontext (+12,5&nbsp;%).
+      </p>
+      <p>Die drei aussagekräftigsten Merkmale im App-Store-Datensatz:</p>
+      <ul>
+        <li><strong>Anteil der 1-Stern-Bewertungen eines Produkts:</strong> Fake
+        Reviews sollten hier vor allem aufwerten, entsprechend selten sind sie
+        negativ.</li>
+        <li><strong>Wie häufig jemand bewertet:</strong> Bezahlte Rezensenten
+        schreiben viele Bewertungen in kurzer Zeit.</li>
+        <li><strong>Länge der Bewertung:</strong> Gefälschte Bewertungen waren
+        tendenziell <em>länger</em>, offenbar ein Versuch, durch Ausführlichkeit
+        glaubwürdig zu wirken.</li>
+      </ul>
+
+      <h2>3. Spezialisierte Modelle schlagen Allrounder</h2>
+      <p>
+        Ist ein großes Modell, das auf allen Produktkategorien trainiert wurde,
+        besser als mehrere kleine, spezialisierte? Auf 127.000 Amazon-Bewertungen
+        aus zehn Produktkategorien haben wir acht Transformer-Modelle (u.&nbsp;a.
+        BERT, RoBERTa, DeBERTa) in beiden Varianten verglichen. Die
+        spezialisierten Modelle waren im Schnitt 4,3&nbsp;% genauer, in der
+        Kategorie „Küche und Esszimmer“ sogar um 14 Prozentpunkte.
+      </p>
+      <p>
+        Der Grund: Was eine Fälschung verrät, unterscheidet sich je nach
+        Produktwelt, etwa im Vokabular oder im Bewertungsmuster. Mehr Daten aus
+        fremden Kategorien helfen deshalb weniger als passende Daten aus der
+        eigenen. Zur Einordnung: Menschen erkennen gefälschte Bewertungen laut
+        früherer Forschung nur in etwa 57–62&nbsp;% der Fälle, die spezialisierten
+        Modelle kamen auf rund 74&nbsp;%.
+      </p>
+
+      <h2>4. KI-generierte Fakes sind (noch) nicht das größte Problem</h2>
+      <p>
+        Mit neun frei verfügbaren Sprachmodellen haben wir 12.000 gefälschte
+        Bewertungen erzeugt und geprüft, ob bestehende Erkennungssysteme sie
+        finden. Ein RoBERTa-Modell, das nie eine KI-Bewertung gesehen hatte,
+        erkannte bereits 91&nbsp;% davon. Nach gezieltem Training mit KI-Fakes waren
+        es 99&nbsp;%. Ein großes Sprachmodell (GPT-3.5) ohne spezielles Training
+        erkannte dagegen nur rund 22&nbsp;%: Ein Chatbot ist kein guter
+        Fake-Detektor.
+      </p>
+      <p>
+        Der Haken: Das Training auf KI-Fakes verschlechterte die Erkennung der
+        klassischen, von Menschen geschriebenen Fälschungen, und die sind
+        ohnehin das schwierigere Problem. Systeme sollten deshalb nicht pauschal
+        umtrainiert werden, sondern unterscheiden, woher eine Fälschung stammt.
+        Verhaltensmerkmale wie unter Punkt&nbsp;2 werden dabei wichtiger, denn
+        Sprachmodelle imitieren Text, nicht das Verhalten von Accounts.
+      </p>
+
+      <h2>Was das für Shops und Plattformen heißt</h2>
+      <ul>
+        <li><strong>Klein anfangen:</strong> Ein erklärbares Modell auf günstiger
+        Cloud-Infrastruktur reicht für den Einstieg.</li>
+        <li><strong>In Daten investieren statt in Hardware:</strong> Produkt- und
+        Verhaltensdaten zum Text dazunehmen und sauber pflegen.</li>
+        <li><strong>Auf die eigene Domäne zuschneiden:</strong> Lieber mit
+        passenden eigenen Daten trainieren als ein Universalmodell übernehmen.</li>
+        <li><strong>Regelmäßig nachjustieren:</strong> Fälscher passen sich an,
+        gerade mit generativer KI. Ein Erkennungssystem ist nie „fertig“.</li>
+      </ul>
+
+      <p>
+        <strong>Grenzen der Studien:</strong> Ob eine Bewertung wirklich gefälscht
+        ist, weiß man in echten Daten nie mit letzter Sicherheit. Die Modelle
+        lernen daher aus den besten verfügbaren Kennzeichnungen. Außerdem stammen
+        die Daten von zwei großen englischsprachigen Plattformen. Für andere
+        Plattformen oder Sprachen müssen Modelle neu kalibriert werden.
+      </p>
+
+      <div class="callout">
+        <p>Grundlage: René Theuerkauf, <em>Automatisierte Detektion von Fake
+        Reviews im Kontext von Machine Learning-Verfahren</em>, Dissertation,
+        Martin-Luther-Universität Halle-Wittenberg, 2026, sowie die vier
+        enthaltenen Studien (mit Ralf Peters):</p>
+        <ul>
+          <li><a href="https://aisel.aisnet.org/pacis2024/track17_socmedia/track17_socmedia/8" target="_blank" rel="noopener">Fake Review Detection on a Budget</a> (PACIS 2024)</li>
+          <li><a href="https://aisel.aisnet.org/hicss-56/in/social_shopping/4" target="_blank" rel="noopener">Detecting Fake Reviews: Just a Matter of Data</a> (HICSS 2023)</li>
+          <li><a href="https://aisel.aisnet.org/amcis2023/social_comput/social_comput/2" target="_blank" rel="noopener">Fake Review Detection — The Value of Domain-Specificity</a> (AMCIS 2023)</li>
+          <li><a href="https://aisel.aisnet.org/amcis2024/adoptdiff/adoptdiff/15" target="_blank" rel="noopener">Battlefield of Online Product Reviews: AI vs. AI</a> (AMCIS 2024)</li>
+        </ul>
+        <p>Mehr auf der <a href="../research.html">Research-Seite</a>.</p>
+      </div>
+
+      <p class="muted">
+        Sie fragen sich, ob sich das auf Ihre Bewertungen übertragen lässt?
+        <a href="../beratung.html">Zur Data-Science-Beratung</a> oder
+        <a href="../contact.html">direkt Kontakt aufnehmen</a>.
+      </p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      © <span id="year">2026</span> René Theuerkauf ·
+      <a href="../contact.html">Contact</a> ·
+      <a href="https://orcid.org/0000-0003-4208-4874" rel="me noopener" target="_blank">ORCID</a> ·
+      <a href="https://scholar.google.com/citations?user=UA4HU9OIRiUC&amp;hl=de" target="_blank" rel="noopener">Scholar</a> ·
+      <a href="../impressum.html">Legal notice</a> ·
+      <a href="../datenschutz.html">Privacy</a>
+    </div>
+  </footer>
+
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
