@@ -1,9 +1,4 @@
-/* =========================================================
-   René Theuerkauf — personal website · shared stylesheet
-   Style: clean & academic (serif text, restrained accents).
-   Edit the values in :root to recolour / restyle everything.
-   Light + dark themes supported via prefers-color-scheme.
-   ========================================================= */
+/* theuerkauf.me: shared stylesheet, light and dark (prefers-color-scheme) */
 
 :root {
   --max-width: 760px;
@@ -14,8 +9,6 @@
   --color-accent: #6a4e2b;       /* warm academic brown */
   --color-accent-strong: #513a1e;
   --color-rule: #e4e0d8;
-  --color-tag-bg: #ece7dd;
-  --color-tag-text: #5a4a34;
   --font-serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   --radius: 8px;
@@ -31,8 +24,6 @@
     --color-accent: #cba36a;
     --color-accent-strong: #e0bd8a;
     --color-rule: #34302a;
-    --color-tag-bg: #2a2620;
-    --color-tag-text: #cbb996;
     --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 4px 14px rgba(0,0,0,0.4);
   }
 }
@@ -87,10 +78,8 @@ body {
 .site-title .role {
   display: block;
   font-family: var(--font-sans);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.82rem;
+  font-weight: 400;
   color: var(--color-muted);
   margin-top: 0.15rem;
 }
@@ -157,16 +146,6 @@ hr {
 }
 
 .muted { color: var(--color-muted); }
-.center { text-align: center; }
-
-.placeholder {
-  color: var(--color-muted);
-  font-style: italic;
-  background: var(--color-surface);
-  border-left: 3px solid var(--color-rule);
-  padding: 0.8rem 1.1rem;
-  border-radius: 0 4px 4px 0;
-}
 
 /* ---------- Buttons ---------- */
 .actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 1.6rem 0 0.4rem; }
@@ -188,27 +167,7 @@ hr {
 .btn.secondary { background: transparent; color: var(--color-accent); }
 .btn.secondary:hover { background: var(--color-surface); color: var(--color-accent-strong); }
 
-/* ---------- Tags / badges ---------- */
-.tags { list-style: none; padding: 0; margin: 0.6rem 0 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
-.tags li {
-  font-family: var(--font-sans);
-  font-size: 0.78rem;
-  letter-spacing: 0.01em;
-  background: var(--color-tag-bg);
-  color: var(--color-tag-text);
-  padding: 0.2rem 0.6rem;
-  border-radius: 999px;
-  margin: 0;
-}
-
 /* ---------- Cards ---------- */
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 1rem;
-  margin: 1.4rem 0 0.6rem;
-}
-
 .card {
   background: var(--color-surface);
   border: 1px solid var(--color-rule);
@@ -222,14 +181,6 @@ hr {
 .card p { overflow-wrap: anywhere; }
 .card h3 { margin-top: 0; }
 .card p:last-child { margin-bottom: 0; }
-.card .card-lead {
-  font-family: var(--font-sans);
-  font-size: 0.82rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--color-accent);
-  margin: 0 0 0.3rem;
-}
 
 /* ---------- Timeline (experience / education) ---------- */
 .timeline { list-style: none; padding: 0; margin: 1rem 0 0; }
@@ -269,13 +220,6 @@ hr {
   margin: 0;
 }
 .pubs > li:last-child { border-bottom: none; }
-.pubs .year {
-  font-family: var(--font-sans);
-  font-weight: 700;
-  font-size: 0.82rem;
-  color: var(--color-accent);
-  letter-spacing: 0.03em;
-}
 .pubs .venue { color: var(--color-muted); font-style: italic; }
 .pubs .title { font-weight: 600; }
 
@@ -350,9 +294,7 @@ hr {
 
 .eyebrow {
   font-family: var(--font-sans);
-  font-size: 0.82rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 0.85rem;
   color: var(--color-muted);
   margin: 0 0 0.8rem;
 }
