@@ -220,6 +220,8 @@ hr {
   margin: 0;
 }
 .pubs > li:last-child { border-bottom: none; }
+h3 + .pubs { margin-top: 0; }
+.pubs + h3 { margin-top: 2rem; }
 .pubs .venue { color: var(--color-muted); font-style: italic; }
 .pubs .title { font-weight: 600; }
 
